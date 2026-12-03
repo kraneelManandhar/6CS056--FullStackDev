@@ -7,7 +7,7 @@
 <x-form-input name="duration" label="Duration (weeks)" type="number" min="1"
               :value="$course->duration" />
 <x-form-input name="fee" label="Fee" type="number" step="0.01" min="0"
-              :value="$course->fee" />
+              max="99999999.99" :value="$course->fee" />
 
 <div class="form-group">
     <label for="difficulty">Difficulty</label>

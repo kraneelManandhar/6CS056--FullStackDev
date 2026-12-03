@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class StudentManagementTest extends TestCase
@@ -12,6 +14,8 @@ class StudentManagementTest extends TestCase
 
     public function test_web_student_resource_supports_crud_operations(): void
     {
+        $this->actingAs(User::factory()->create(['role' => 'user']));
+
         $studentData = [
             'name' => 'Alex Student',
             'email' => 'alex@example.com',
@@ -49,6 +53,8 @@ class StudentManagementTest extends TestCase
 
     public function test_api_student_resource_supports_crud_operations(): void
     {
+        Sanctum::actingAs(User::factory()->create(['role' => 'user']));
+
         $studentData = [
             'name' => 'Alex Student',
             'email' => 'alex@example.com',
@@ -81,6 +87,8 @@ class StudentManagementTest extends TestCase
 
     public function test_api_student_creation_requires_a_database_valid_date_of_birth(): void
     {
+        Sanctum::actingAs(User::factory()->create(['role' => 'user']));
+
         $this->postJson('/api/students', [
             'name' => 'Alex Student',
             'email' => 'alex@example.com',
@@ -88,5 +96,32 @@ class StudentManagementTest extends TestCase
             ->assertJsonValidationErrors('date_of_birth');
 
         $this->assertDatabaseCount('students', 0);
+    }
+
+    public function test_guest_cannot_access_student_resources(): void
+    {
+        $this->get(route('students.index'))
+            ->assertRedirect(route('login'));
+
+        $this->getJson('/api/students')->assertUnauthorized();
+    }
+
+    public function test_students_are_shared_with_all_authenticated_roles(): void
+    {
+        $student = Student::create([
+            'name' => 'Shared Student',
+            'email' => 'shared@example.com',
+            'date_of_birth' => '2000-05-10',
+        ]);
+
+        $this->actingAs(User::factory()->create(['role' => 'user']))
+            ->get(route('students.index'))
+            ->assertOk()
+            ->assertSee('Shared Student');
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']))
+            ->get(route('students.show', $student))
+            ->assertOk()
+            ->assertSee('Shared Student');
     }
 }

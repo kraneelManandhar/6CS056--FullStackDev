@@ -17,7 +17,7 @@ class StoreCourseRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'duration' => ['required', 'integer', 'min:1'],
-            'fee' => ['required', 'numeric', 'min:0'],
+            'fee' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
             'difficulty' => ['required', 'in:Easy,Medium,Hard'],
             'is_active' => ['sometimes', 'boolean'],
         ];

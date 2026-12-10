@@ -99,6 +99,44 @@ class CourseManagementTest extends TestCase
             ->assertJsonFragment(['name' => 'Owner Course']);
     }
 
+    public function test_course_search_is_scoped_to_the_owner_unless_the_user_is_an_admin(): void
+    {
+        $owner = User::factory()->create(['role' => 'user']);
+        $otherUser = User::factory()->create(['role' => 'user']);
+        $owner->courses()->create([
+            'name' => 'Laravel Foundations',
+            'description' => 'Owned by the current user.',
+            'duration' => 12,
+            'fee' => 500,
+            'difficulty' => 'Medium',
+        ]);
+        $otherUser->courses()->create([
+            'name' => 'Laravel Advanced',
+            'description' => 'Owned by another user.',
+            'duration' => 8,
+            'fee' => 600,
+            'difficulty' => 'Hard',
+        ]);
+
+        $this->actingAs($owner)
+            ->getJson(route('courses.search', ['search' => 'Laravel']))
+            ->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonPath('0.name', 'Laravel Foundations')
+            ->assertJsonMissingPath('0.user_id');
+
+        $this->getJson(route('courses.search', ['search' => 'Missing']))
+            ->assertOk()
+            ->assertJsonCount(0);
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']))
+            ->getJson(route('courses.search', ['search' => 'Laravel']))
+            ->assertOk()
+            ->assertJsonCount(2)
+            ->assertJsonFragment(['name' => 'Laravel Foundations'])
+            ->assertJsonFragment(['name' => 'Laravel Advanced']);
+    }
+
     public function test_api_course_creation_assigns_the_authenticated_owner(): void
     {
         $user = User::factory()->create(['role' => 'user']);

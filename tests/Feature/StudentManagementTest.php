@@ -103,7 +103,61 @@ class StudentManagementTest extends TestCase
         $this->get(route('students.index'))
             ->assertRedirect(route('login'));
 
+        $this->getJson(route('students.data'))->assertUnauthorized();
         $this->getJson('/api/students')->assertUnauthorized();
+    }
+
+    public function test_student_index_returns_a_view_without_loading_students(): void
+    {
+        Student::create([
+            'name' => 'Shared Student',
+            'email' => 'shared@example.com',
+            'date_of_birth' => '2000-05-10',
+        ]);
+
+        $this->actingAs(User::factory()->create(['role' => 'user']))
+            ->get(route('students.index'))
+            ->assertOk()
+            ->assertViewMissing('students')
+            ->assertDontSee('Shared Student');
+    }
+
+    public function test_student_data_searches_and_paginates_results(): void
+    {
+        for ($index = 1; $index <= 11; $index++) {
+            Student::create([
+                'name' => $index === 5 ? 'Target Student' : "Student {$index}",
+                'email' => "student{$index}@example.com",
+                'date_of_birth' => '2000-05-10',
+            ]);
+        }
+
+        $this->actingAs(User::factory()->create(['role' => 'user']))
+            ->getJson(route('students.data', ['page' => 1]))
+            ->assertOk()
+            ->assertJsonCount(10, 'students')
+            ->assertJsonPath('current_page', 1)
+            ->assertJsonPath('last_page', 2)
+            ->assertJsonPath('students.0.name', 'Student 11');
+
+        $this->getJson(route('students.data', ['search' => 'target', 'page' => 1]))
+            ->assertOk()
+            ->assertJsonCount(1, 'students')
+            ->assertJsonPath('students.0.name', 'Target Student')
+            ->assertJsonPath('current_page', 1)
+            ->assertJsonPath('last_page', 1);
+
+        $this->getJson(route('students.data', ['search' => 'missing', 'page' => 1]))
+            ->assertOk()
+            ->assertJsonCount(0, 'students')
+            ->assertJsonPath('current_page', 1)
+            ->assertJsonPath('last_page', 1);
+
+        $this->getJson(route('students.data', ['page' => 2]))
+            ->assertOk()
+            ->assertJsonCount(1, 'students')
+            ->assertJsonPath('students.0.name', 'Student 1')
+            ->assertJsonPath('current_page', 2);
     }
 
     public function test_students_are_shared_with_all_authenticated_roles(): void
@@ -115,9 +169,9 @@ class StudentManagementTest extends TestCase
         ]);
 
         $this->actingAs(User::factory()->create(['role' => 'user']))
-            ->get(route('students.index'))
+            ->getJson(route('students.data'))
             ->assertOk()
-            ->assertSee('Shared Student');
+            ->assertJsonFragment(['name' => 'Shared Student']);
 
         $this->actingAs(User::factory()->create(['role' => 'admin']))
             ->get(route('students.show', $student))

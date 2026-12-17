@@ -6,31 +6,31 @@
             <dl class="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
                     <dt class="text-sm font-medium text-gray-500">ID</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $course->id }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $course->id }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Name</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $course->name }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $course->name }}</dd>
                 </div>
                 <div class="md:col-span-2">
                     <dt class="text-sm font-medium text-gray-500">Description</dt>
-                    <dd class="mt-1 text-base text-gray-900">{{ $course->description }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base text-gray-900">{{ $course->description }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Duration</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $course->duration }} weeks</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $course->duration }} weeks</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Fee</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ number_format($course->fee, 2) }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ number_format($course->fee, 2) }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Difficulty</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $course->difficulty }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $course->difficulty }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Active</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $course->is_active ? 'Yes' : 'No' }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $course->is_active ? 'Yes' : 'No' }}</dd>
                 </div>
             </dl>
 

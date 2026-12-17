@@ -6,31 +6,31 @@
             <dl class="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
                     <dt class="text-sm font-medium text-gray-500">ID</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $student->id }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $student->id }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Name</dt>
-                    <dd class="mt-1 text-base font-semibold text-gray-900">{{ $student->name }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base font-semibold text-gray-900">{{ $student->name }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Email</dt>
-                    <dd class="mt-1 text-base text-gray-900">{{ $student->email }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base text-gray-900">{{ $student->email }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Phone</dt>
-                    <dd class="mt-1 text-base text-gray-900">{{ $student->phone }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base text-gray-900">{{ $student->phone }}</dd>
                 </div>
                 <div class="md:col-span-2">
                     <dt class="text-sm font-medium text-gray-500">Address</dt>
-                    <dd class="mt-1 text-base text-gray-900">{{ $student->address }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base text-gray-900">{{ $student->address }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Date of Birth</dt>
-                    <dd class="mt-1 text-base text-gray-900">{{ $student->date_of_birth?->format('d M Y') }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base text-gray-900">{{ $student->date_of_birth?->format('d M Y') }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm font-medium text-gray-500">Age</dt>
-                    <dd class="mt-1 text-base text-gray-900">{{ $student->age ?? 'Not available' }}</dd>
+                    <dd class="mt-1 wrap-anywhere text-base text-gray-900">{{ $student->age ?? 'Not available' }}</dd>
                 </div>
             </dl>
 
